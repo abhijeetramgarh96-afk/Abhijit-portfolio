@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abhijit Kumar — School Teacher & Digital Creator</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --cream: #f7f3ec;
+    --warm: #e8dfd0;
+    --accent: #c45c2e;
+    --gold: #d4a43a;
+    --muted: #7a6e63;
+    --light-rule: rgba(26,20,16,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.5;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 60px;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    top: 0; right: -1px; bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    z-index: 2;
+  }
+
+  .name-block {
+    position: relative;
+    z-index: 2;
+  }
+
+  .label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .label::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span {
+    display: block;
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .tagline {
+    margin-top: 28px;
+    color: rgba(247,243,236,0.55);
+    font-size: 0.95rem;
+    max-width: 340px;
+    line-height: 1.8;
+  }
+
+  .hero-right {
+    background: var(--warm);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    filter: sepia(15%) contrast(1.05);
+    mix-blend-mode: multiply;
+  }
+
+  .hero-right::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold) 0%, transparent 60%);
+    opacity: 0.25;
+    z-index: 1;
+  }
+
+  .hero-right .overlay-text {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    z-index: 2;
+    text-align: right;
+  }
+
+  .overlay-text p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink);
+    opacity: 0.6;
+    line-height: 2;
+  }
+
+  /* ── DECORATIVE BG NUMBER ── */
+  .hero-left .bg-num {
+    position: absolute;
+    top: 40px;
+    right: 60px;
+    font-family: 'Playfair Display', serif;
+    font-size: 18rem;
+    font-weight: 900;
+    color: rgba(247,243,236,0.03);
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ── CONTACT STRIP ── */
+  .contact-strip {
+    background: var(--accent);
+    padding: 18px 60px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .contact-strip a, .contact-strip span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--cream);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.9;
+    transition: opacity 0.2s;
+  }
+
+  .contact-strip a:hover { opacity: 1; text-decoration: underline; }
+
+  /* ── SECTIONS ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  section {
+    padding: 80px 0;
+    border-bottom: 1px solid var(--light-rule);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 52px;
+  }
+
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .about-text p:first-child::first-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5em;
+    font-weight: 900;
+    float: left;
+    line-height: 0.75;
+    margin: 0.05em 0.08em 0 0;
+    color: var(--accent);
+  }
+
+  .stats-box {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 40px 36px;
+  }
+
+  .stat {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(247,243,236,0.1);
+  }
+
+  .stat:last-child { border-bottom: none; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-top: 6px;
+  }
+
+  /* ── EXPERIENCE ── */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 40px;
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: 219px;
+    top: 0;
+    bottom: -56px;
+    width: 1px;
+    background: var(--light-rule);
+  }
+
+  .exp-item:last-child::before { display: none; }
+
+  .exp-meta {
+    padding-top: 4px;
+  }
+
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 10px;
+  }
+
+  .exp-org {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .exp-role {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .exp-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+
+  .exp-content ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .exp-content ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--light-rule);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--ink);
+  }
+
+  .exp-content ul li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 0.8rem;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .skill-card {
+    background: var(--warm);
+    padding: 32px 28px;
+    position: relative;
+    transition: background 0.25s;
+  }
+
+  .skill-card:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .skill-card:hover .skill-icon { color: var(--gold); }
+  .skill-card:hover .skill-cat { color: rgba(247,243,236,0.5); }
+
+  .skill-icon {
+    font-size: 1.6rem;
+    margin-bottom: 14px;
+    color: var(--accent);
+    transition: color 0.25s;
+  }
+
+  .skill-cat {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+    transition: color 0.25s;
+  }
+
+  .skill-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .skill-card p {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    opacity: 0.8;
+  }
+
+  /* ── TECH PILLS ── */
+  .tech-section {
+    background: var(--ink);
+    padding: 60px;
+  }
+
+  .tech-section h2 { color: var(--cream); }
+
+  .pills-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+
+  .pill {
+    padding: 8px 20px;
+    border: 1px solid rgba(247,243,236,0.2);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream);
+    cursor: default;
+    transition: all 0.2s;
+  }
+
+  .pill:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(212,164,58,0.08);
+  }
+
+  .pill.highlight {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--cream);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 1px;
+    background: var(--light-rule);
+  }
+
+  .edu-item {
+    position: relative;
+    margin-bottom: 40px;
+  }
+
+  .edu-item::before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 8px;
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--accent);
+    background: var(--cream);
+    border-radius: 50%;
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+  }
+
+  .edu-item h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 6px 0 4px;
+  }
+
+  .edu-item .inst {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .edu-item .grade {
+    margin-top: 6px;
+    display: inline-block;
+    background: var(--warm);
+    padding: 3px 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+  }
+
+  /* ── HOBBIES ── */
+  .hobbies-grid {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hobby {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px;
+    border: 1px solid var(--light-rule);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+  }
+
+  .hobby:hover {
+    border-color: var(--accent);
+    background: var(--warm);
+  }
+
+  .hobby span { font-size: 1.2rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    color: rgba(247,243,236,0.4);
+    text-align: center;
+    padding: 32px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  footer strong { color: var(--gold); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 40px 32px 48px; }
+    .hero-right { height: 320px; }
+    .contact-strip { padding: 16px 32px; gap: 20px; }
+    .container { padding: 0 32px; }
+    section { padding: 52px 0; }
+    .about-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 12px; }
+    .exp-item::before { display: none; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .tech-section { padding: 40px 32px; }
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left .label { animation: fadeUp 0.6s ease 0.1s both; }
+  .hero-left h1 { animation: fadeUp 0.7s ease 0.25s both; }
+  .hero-left .tagline { animation: fadeUp 0.7s ease 0.4s both; }
+
+  /* ══════════════════════════════════════
+     MEDIA PORTFOLIO SECTION
+  ══════════════════════════════════════ */
+
+  .media-section {
+    background: var(--ink);
+    padding: 80px 0;
+  }
+
+  .media-section .section-header { margin-bottom: 16px; }
+  .media-section h2 { color: var(--cream); }
+  .media-section .section-num { color: var(--gold); }
+
+  .media-desc {
+    color: rgba(247,243,236,0.5);
+    font-size: 0.9rem;
+    margin-bottom: 40px;
+    max-width: 560px;
+  }
+
+  /* ── TABS ── */
+  .media-tabs {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(247,243,236,0.1);
+  }
+
+  .tab-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 14px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,243,236,0.4);
+    position: relative;
+    transition: color 0.2s;
+  }
+
+  .tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transition: transform 0.25s;
+  }
+
+  .tab-btn.active {
+    color: var(--cream);
+  }
+
+  .tab-btn.active::after { transform: scaleX(1); }
+  .tab-btn:hover { color: rgba(247,243,236,0.8); }
+
+  /* ── TAB PANELS ── */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── VIDEO GRID ── */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .video-card {
+    position: relative;
+    background: #111;
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    cursor: pointer;
+    group: true;
+  }
+
+  /* Cards that have a YouTube embed */
+  .video-card iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* Empty / placeholder card */
+  .media-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    border: 1px dashed rgba(247,243,236,0.15);
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .media-placeholder:hover {
+    border-color: var(--accent);
+    background: rgba(196,92,46,0.05);
+  }
+
+  .ph-icon {
+    font-size: 2rem;
+    opacity: 0.3;
+  }
+
+  .ph-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(247,243,236,0.3);
+  }
+
+  .ph-hint {
+    font-size: 0.7rem;
+    color: rgba(247,243,236,0.18);
+    line-height: 1.5;
+  }
+
+  /* Video card with real embed — overlay on hover */
+  .video-card .vid-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,20,16,0.85) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+  }
+
+  .video-card:hover .vid-overlay { opacity: 1; }
+
+  .vid-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    color: var(--cream);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .vid-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  /* ── POSTER GRID ── */
+  .poster-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+
+  .poster-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: #111;
+    overflow: hidden;
+  }
+
+  .poster-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .poster-card:hover img { transform: scale(1.04); }
+
+  .poster-card .poster-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,20,16,0.9) 0%, transparent 55%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    z-index: 2;
+  }
+
+  .poster-card:hover .poster-overlay { opacity: 1; }
+
+  .poster-info { color: var(--cream); }
+  .poster-info .vid-tag { color: var(--gold); }
+  .poster-info .vid-title { font-size: 0.78rem; }
+
+  /* Empty poster slot */
+  .poster-card.empty {
+    border: 1px dashed rgba(247,243,236,0.12);
+  }
+
+  .poster-card.empty .media-placeholder {
+    height: 100%;
+    aspect-ratio: unset;
+  }
+
+  /* ── HOW-TO NOTICE ── */
+  .how-to-add {
+    margin-top: 28px;
+    padding: 20px 28px;
+    border: 1px solid rgba(247,243,236,0.08);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .how-to-add .bulb { font-size: 1.2rem; flex-shrink: 0; margin-top: 2px; }
+
+  .how-to-add p {
+    font-size: 0.78rem;
+    color: rgba(247,243,236,0.4);
+    line-height: 1.7;
+  }
+
+  .how-to-add p code {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    background: rgba(247,243,236,0.07);
+    padding: 1px 6px;
+    color: var(--gold);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .video-grid { grid-template-columns: repeat(2, 1fr); }
+    .poster-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    .video-grid { grid-template-columns: 1fr; }
+    .poster-grid { grid-template-columns: repeat(2, 1fr); }
+    .tab-btn { padding: 12px 16px; font-size: 0.65rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<header class="hero">
+  <div class="hero-left">
+    <div class="bg-num">AK</div>
+    <div class="name-block">
+      <p class="label">Portfolio · 2025</p>
+      <h1>Abhijit<span>Kumar</span></h1>
+      <p class="tagline">Computer Teacher · Digital Media Creator · Graphic & Video Producer based in Ramgarh, Jharkhand.</p>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-photo" src="profile_photo.jpeg" alt="Abhijit Kumar">
+    <div class="overlay-text">
+      <p>School Teacher</p>
+      <p>Media Dept. Head</p>
+      <p>3+ Years Experience</p>
+    </div>
+  </div>
+</header>
+
+<!-- ═══ CONTACT STRIP ═══ -->
+<div class="contact-strip">
+  <a href="tel:6203173406">📞 6203173406</a>
+  <a href="/cdn-cgi/l/email-protection#9ffefdf7f6f5fafaebedfef2f8feedf7a6a9dff8f2fef6f3b1fcf0f2">✉ <span class="__cf_email__" data-cfemail="d0b1b2b8b9bab5b5a4a2b1bdb7b1a2b8e9e690b7bdb1b9bcfeb3bfbd">[email&#160;protected]</span></a>
+  <span>📍 Vikash Nagar, Ramgarh Cantt, Jharkhand — 829117</span>
+</div>
+
+<main>
+
+<!-- ═══ ABOUT ═══ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>About Me</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Computer Teacher with PGDCA and DCA certifications, experienced in both classroom teaching and digital media management. Passionate about bridging education and technology to create engaging, interactive learning environments.</p>
+        <p>Currently heading the Media Department at Scholar's High School, where I manage all social media platforms, coordinate digital content projects, and bring creative design thinking into every lesson and school initiative.</p>
+      </div>
+      <div class="stats-box">
+        <div class="stat">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Years Teaching</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">50%</div>
+          <div class="stat-label">Improved Class Engagement</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3–8</div>
+          <div class="stat-label">Grades Taught</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Social Platforms Managed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Work Experience</h2>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Dec 2024 — Present</span>
+        <div class="exp-org">Scholar's High</div>
+        <div class="exp-role">Computer Teacher</div>
+      </div>
+      <div class="exp-content">
+        <h3>Computer Teacher &amp; Media Head</h3>
+        <ul>
+          <li>Teaching Computer Science to Grades 3–8, enhancing class engagement by 50% through hands-on, practical teaching.</li>
+          <li>Managing digital content and social media channels (Facebook, Instagram, YouTube) as head of the Media Department.</li>
+          <li>Providing IT support, troubleshooting hardware/software issues, and maintaining file management systems.</li>
+          <li>Handling design, layout, and printing of all school materials in the Printing Department.</li>
+          <li>Organising extracurricular activities including IT quizzes, coding challenges, and digital art competitions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-meta">
+        <span class="exp-period">Apr 2022 — Nov 2024</span>
+        <div class="exp-org">K.S.N Public School</div>
+        <div class="exp-role">Computer Teacher</div>
+      </div>
+      <div class="exp-content">
+        <h3>Computer Teacher</h3>
+        <ul>
+          <li>Delivered Computer Science curriculum to Grades 3–8, improving classroom engagement by 50%.</li>
+          <li>Assisted the IT Department with technical support and resource management across campus.</li>
+          <li>Performed stenography and administrative support tasks for school management.</li>
+          <li>Supervised and guided students in various extracurricular activities.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ KEY SKILLS ═══ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Key Skills</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">🎓</div>
+        <div class="skill-cat">Teaching</div>
+        <h4>Classroom Instruction</h4>
+        <p>AI-integrated lesson plans, interactive teaching methods, student engagement strategies for Grades 3–8.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-cat">Media</div>
+        <h4>Video Production</h4>
+        <p>Video editing for academic content using VN, DaVinci Resolve, and Canva Video Editor.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-cat">Design</div>
+        <h4>Graphic Design</h4>
+        <p>Creating posters, slides, infographics, and digital assets for school events using Canva and PowerPoint.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">📱</div>
+        <div class="skill-cat">Social Media</div>
+        <h4>Media Management</h4>
+        <p>Managing institutional presence on Facebook, Instagram, and YouTube; coordinating digital content projects.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">💻</div>
+        <div class="skill-cat">Technical</div>
+        <h4>IT Support</h4>
+        <p>System troubleshooting, file management, computer applications, and technical resource management.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🤖</div>
+        <div class="skill-cat">EdTech</div>
+        <h4>AI in Education</h4>
+        <p>Creating AI-assisted lesson plans; teaching Microsoft MakerBoard (micro:bit / MakeCode) for coding and electronics.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TECHNICAL SKILLS PILLS ═══ -->
+<div class="tech-section">
+  <div class="container">
+    <div class="section-header" style="margin-bottom:0">
+      <span class="section-num" style="color:var(--gold)">04</span>
+      <h2>Technical Toolkit</h2>
+    </div>
+    <div class="pills-row">
+      <div class="pill highlight">PGDCA</div>
+      <div class="pill highlight">DCA</div>
+      <div class="pill">HTML</div>
+      <div class="pill">CSS</div>
+      <div class="pill">Python</div>
+      <div class="pill">Canva</div>
+      <div class="pill">VN Editor</div>
+      <div class="pill">DaVinci Resolve</div>
+      <div class="pill">MS PowerPoint</div>
+      <div class="pill">MS Office Suite</div>
+      <div class="pill">micro:bit / MakeCode</div>
+      <div class="pill">Facebook</div>
+      <div class="pill">Instagram</div>
+      <div class="pill">YouTube</div>
+      <div class="pill">AI Lesson Planning</div>
+      <div class="pill">File Management</div>
+      <div class="pill">System Troubleshooting</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EDUCATION ═══ -->
+<section>
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Education</h2>
+    </div>
+    <div class="edu-timeline">
+      <div class="edu-item">
+        <span class="edu-year">2024 (Awaiting Results)</span>
+        <h3>Post-Graduation Diploma in Computer Application</h3>
+        <p class="inst">PGDCA · Certification</p>
+        <span class="grade">In Progress</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-year">2022</span>
+        <h3>Bachelor of Arts (B.A.)</h3>
+        <p class="inst">Radha Govind University</p>
+        <span class="grade">62.67%</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-year">2019</span>
+        <h3>Intermediate (Class XII)</h3>
+        <p class="inst">Jharkhand Academic Council (JAC)</p>
+        <span class="grade">48.2%</span>
+      </div>
+      <div class="edu-item">
+        <span class="edu-year">2017</span>
+        <h3>Matriculation (Class X)</h3>
+        <p class="inst">Jharkhand Academic Council (JAC)</p>
+        <span class="grade">69.6%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MEDIA PORTFOLIO ═══ -->
+<div class="media-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>Media Department Work</h2>
+    </div>
+    <p class="media-desc">Videos, reels, event coverage, and graphic posters created for school media channels — Facebook, Instagram &amp; YouTube.</p>
+
+    <div class="media-tabs">
+      <button class="tab-btn active" onclick="switchTab(event,'videos')">▶&nbsp; Videos &amp; Reels</button>
+      <button class="tab-btn" onclick="switchTab(event,'posters')">🖼&nbsp; Posters &amp; Graphics</button>
+    </div>
+
+    <!-- VIDEO PANEL -->
+    <div class="tab-panel active" id="tab-videos">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2px;">
+
+        <div class="video-card" id="vid4" onclick="window.open('https://www.facebook.com/story.php?story_fbid=1618386106325378&id=100044620126578&rdid=sX95C3BGIIlUswDr','_blank')" style="cursor:pointer;">
+          <div style="width:100%;height:100%;background:#0e0e0e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden;">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#1877f2;"></div>
+            <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%, rgba(24,119,242,0.18) 0%, transparent 70%);"></div>
+            <div style="width:58px;height:58px;border-radius:50%;border:2px solid rgba(24,119,242,0.5);display:flex;align-items:center;justify-content:center;background:rgba(24,119,242,0.15);z-index:1;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div style="text-align:center;padding:0 20px;z-index:1;">
+              <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#1877f2;margin-bottom:7px;">📘 Facebook Reel</div>
+              <div style="font-family:'DM Sans',sans-serif;font-size:0.83rem;color:rgba(247,243,236,0.88);font-weight:500;line-height:1.4;">Media Department Work</div>
+            </div>
+            <div style="position:absolute;bottom:12px;font-family:'DM Mono',monospace;font-size:0.58rem;color:rgba(255,255,255,0.28);letter-spacing:0.12em;z-index:1;">CLICK TO WATCH →</div>
+          </div>
+        </div>
+
+        <div class="video-card" id="vid5" onclick="window.open('https://www.facebook.com/story.php?story_fbid=1618386106325378&id=100044620126578&rdid=sX95C3BGIIlUswDr','_blank')" style="cursor:pointer;">
+          <div style="width:100%;height:100%;background:#0e0e0e;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;overflow:hidden;">
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:#1877f2;"></div>
+            <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%, rgba(24,119,242,0.18) 0%, transparent 70%);"></div>
+            <div style="width:58px;height:58px;border-radius:50%;border:2px solid rgba(24,119,242,0.5);display:flex;align-items:center;justify-content:center;background:rgba(24,119,242,0.15);z-index:1;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+            <div style="text-align:center;padding:0 20px;z-index:1;">
+              <div style="font-family:'DM Mono',monospace;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:#1877f2;margin-bottom:7px;">📘 Facebook Reel</div>
+              <div style="font-family:'DM Sans',sans-serif;font-size:0.83rem;color:rgba(247,243,236,0.88);font-weight:500;line-height:1.4;">Hiring Poster</div>
+            </div>
+            <div style="position:absolute;bottom:12px;font-family:'DM Mono',monospace;font-size:0.58rem;color:rgba(255,255,255,0.28);letter-spacing:0.12em;z-index:1;">CLICK TO WATCH →</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="how-to-add">
+        <span class="bulb">💡</span>
+        <p>Want to add more reels or videos? Share the Facebook, YouTube, or Instagram link and it will be added as a new card.</p>
+      </div>
+    </div>
+
+    <!-- POSTER PANEL -->
+    <div class="tab-panel" id="tab-posters">
+      <div class="poster-grid">
+
+        <div class="poster-card" id="poster1">
+          <img src="hiring_poster.png" alt="Hiring Poster - Scholar's High Recruitment 2026-27">
+          <div class="poster-overlay">
+            <div class="poster-info">
+              <span class="vid-tag">Recruitment</span>
+              <p class="vid-title">Hiring Poster — Session 2026-27</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="poster-card" id="poster2">
+          <img src="science_day_poster.png" alt="National Science Day - Scholar's High">
+          <div class="poster-overlay">
+            <div class="poster-info">
+              <span class="vid-tag">School Event</span>
+              <p class="vid-title">National Science Day — 28th Feb</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="poster-card" id="poster3" style="position:relative;">
+          <video src="womens_day.mp4" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;display:block;"></video>
+          <div class="poster-overlay">
+            <div class="poster-info">
+              <span class="vid-tag">School Event</span>
+              <p class="vid-title">International Women's Day</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="poster-card empty" id="poster4">
+          <div class="media-placeholder">
+            <div class="ph-icon">🖼</div>
+            <div class="ph-label">Poster 4</div>
+            <div class="ph-hint">Infographic or announcement</div>
+          </div>
+        </div>
+
+        <div class="poster-card empty" id="poster5">
+          <div class="media-placeholder">
+            <div class="ph-icon">📐</div>
+            <div class="ph-label">Poster 5</div>
+            <div class="ph-hint">Social media graphic</div>
+          </div>
+        </div>
+
+        <div class="poster-card empty" id="poster6">
+          <div class="media-placeholder">
+            <div class="ph-icon">📐</div>
+            <div class="ph-label">Poster 6</div>
+            <div class="ph-hint">Social media graphic</div>
+          </div>
+        </div>
+
+        <div class="poster-card empty" id="poster7">
+          <div class="media-placeholder">
+            <div class="ph-icon">📐</div>
+            <div class="ph-label">Poster 7</div>
+            <div class="ph-hint">School banner</div>
+          </div>
+        </div>
+
+        <div class="poster-card empty" id="poster8">
+          <div class="media-placeholder">
+            <div class="ph-icon">📐</div>
+            <div class="ph-label">Poster 8</div>
+            <div class="ph-hint">School banner</div>
+          </div>
+        </div>
+
+      </div>
+      <div class="how-to-add">
+        <span class="bulb">💡</span>
+        <p>To add a poster: export your Canva design as JPG/PNG → save the image file in the same folder as this HTML file → replace the placeholder div with <code>&lt;img src="filename.jpg" alt="title"&gt;</code> and add a hover overlay with the poster title and category.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function switchTab(e, id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  e.currentTarget.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+</script>
+
+<!-- ═══ HOBBIES ═══ -->
+<section style="border-bottom:none">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2>Interests &amp; Hobbies</h2>
+    </div>
+    <div class="hobbies-grid">
+      <div class="hobby"><span>🎬</span> Video Making</div>
+      <div class="hobby"><span>🎥</span> Filming</div>
+      <div class="hobby"><span>🍿</span> Watching Films</div>
+      <div class="hobby"><span>📚</span> Reading</div>
+      <div class="hobby"><span>🎮</span> Video Gaming</div>
+      <div class="hobby"><span>🏍</span> Riding &amp; Travel</div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+ 
